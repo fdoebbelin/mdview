@@ -10,11 +10,12 @@
             @include('partials.document-body', ['document' => $document])
         </div>
 
-        @if (count($document->toc) > 1)
+        @php($outline = $document->outline())
+        @if (count($outline) > 1)
             <aside class="toc" aria-label="{{ __('Contents') }}">
                 <h2>{{ __('Contents') }}</h2>
                 <ul>
-                    @foreach ($document->toc as $heading)
+                    @foreach ($outline as $heading)
                         <li class="toc-level-{{ $heading['level'] }}"><a href="#{{ $heading['id'] }}">{{ $heading['text'] }}</a></li>
                     @endforeach
                 </ul>

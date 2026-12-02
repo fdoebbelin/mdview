@@ -113,6 +113,21 @@ class MarkdownRendererTest extends TestCase
         $this->assertCount(3, $document->toc);
     }
 
+    public function test_outline_leaves_out_the_title_heading(): void
+    {
+        $titled = $this->render("# Titel\n\n## A\n\n### A.1\n\n## B\n");
+        $this->assertSame(['a', 'a1', 'b'], array_column($titled->outline(), 'id'));
+        $this->assertCount(4, $titled->toc);                 // raw TOC keeps the title
+
+        // several level-1 headings are sections, not a title: keep them all
+        $sections = $this->render("# Eins\n\n## A\n\n# Zwei\n");
+        $this->assertSame(['eins', 'a', 'zwei'], array_column($sections->outline(), 'id'));
+
+        // no leading level-1 heading: nothing to drop
+        $untitled = $this->render("## A\n\n# Später\n");
+        $this->assertSame(['a', 'später'], array_column($untitled->outline(), 'id'));
+    }
+
     public function test_front_matter_title_gfm_and_mermaid(): void
     {
         $document = $this->render("---\ntitle: Eigenschaften\n---\n# H1\n\n- [x] erledigt\n\n==markiert==\n\n```mermaid\ngraph LR; A-->B\n```\n");
