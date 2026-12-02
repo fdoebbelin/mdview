@@ -14,7 +14,7 @@
 - **GitHub Flavored Markdown:** Tabellen, Aufgabenlisten, Fußnoten, Autolinks
 - Ordneransicht mit README, Inhaltsverzeichnis, Suche, Dunkelmodus
 - Öffentliche und private Repositories, Login, Verwaltungsoberfläche mit Sync-Protokoll
-- Kein Node-Build, keine Queue-Worker, SQLite reicht: läuft auf Hosting mit PHP 8.3 und SSH
+- Kein Node-Build, keine Queue-Worker, SQLite reicht: läuft auf Hosting mit PHP 8.4 (oder 8.5) und SSH
 
 ## Schnellstart (lokal)
 

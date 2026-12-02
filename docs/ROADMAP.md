@@ -93,4 +93,4 @@ Ziel: die eigenen Bare-Repos auf All-Inkl sind im Browser lesbar und nach jedem 
 - Sicherheit: jede neue Eingabe/Quelle mit Angriffstest (siehe AGENTS.md)
 - Barrierefreiheit: Tastaturbedienung, Kontraste, `aria`-Labels
 - Performance: Render-Cache greift (Key enthält Commit); bei großen Repos Index-Aufbau messen
-- Laravel-Updates: Laravel 14 setzt PHP 8.4 voraus – erst wechseln, wenn All-Inkl 8.4 für Web **und** CLI bietet
+- Laravel-Updates: Laravel 14 setzt PHP 8.4 voraus – das ist seit E11 (Mindestversion 8.4) erfüllt; Wechsel nach dessen Release prüfen
