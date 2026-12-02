@@ -56,6 +56,7 @@ Was existiert und funktioniert:
 - **Absolute URLs im Render-Cache:** Links werden mit `route()` absolut erzeugt. Wer `APP_URL` oder den Host ändert, muss `php artisan cache:clear` ausführen. Installation in einem Unterordner statt auf einer Subdomain ist ungetestet.
 - **Große Repos:** Der Index wird bei jedem Sync komplett neu aufgebaut. Für Notiz-Repos mit < 5.000 Dateien unkritisch; messen, bevor optimiert wird.
 - **Normales Arbeitsverzeichnis als Quelle** (z. B. Projekt mit `docs/`-Ordner): Quelle ist die Repo-Wurzel, dazu `--path=docs`. Angezeigt wird nur der committete Stand des Branches. `docs:add` empfiehlt trotzdem `docs:hook`, aber `post-receive` feuert dort nie, deshalb nach Commits `docs:sync <slug>`. Liegt `.git` als Datei vor (Worktree/Submodul), wird das Repo nicht erkannt.
+- **Test-Cache serialisiert nicht** (`array`-Store, `serialize => false`), Produktion (database/file) schon. Fehler durch nicht-cachebare Objekte fallen in Tests nur auf, wenn der Test `cache.stores.array.serialize` einschaltet (siehe `BrowseTest::test_cached_document_with_date_property_renders_again`).
 - In der Sandbox schlug die Push-Negotiation fehl (`expected 'acknowledgments'`). Das war ein Effekt der Testumgebung, der Push selbst lief.
 
 ## Sitzungsprotokoll
@@ -64,3 +65,4 @@ Was existiert und funktioniert:
 |---|---|---|
 | 2026-11-30 | Claude (claude.ai) | Gerüst M0 erstellt, Tests/Pint/E2E wie oben verifiziert, Doku (AGENTS, ROADMAP, ARCHITECTURE, DECISIONS, DEPLOYMENT) angelegt |
 | 2026-12-02 | Claude Code (Cloud) | Vollständiges `composer install` über Packagist, `composer.lock` committet; `php artisan test` ✅ 51/176, Pint ✅. Szenario „Repo mit `docs/`-Unterordner“ simuliert (`docs:add … --path=docs --sync`): Ordner/Dokument 200, nicht committete Datei 404, `../src/a.php` 404 |
+| 2026-12-02 | Claude Code (Cloud) | Fix: Frontmatter-Datumswerte (`date: 2026-11-30`) wurden als `DateTime` gecacht und kamen als `__PHP_Incomplete_Class` zurück → 500 ab dem zweiten Aufruf. `FrontMatter` wandelt Daten jetzt in Strings um, Render-Cache-Schlüssel auf `v2` gehoben (alte Einträge werden ignoriert). Regressionstests rot ohne Fix / grün mit Fix; 53 Tests, 185 Assertions ✅, Pint ✅ |

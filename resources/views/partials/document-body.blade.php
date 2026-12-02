@@ -9,8 +9,6 @@
                     <dd>
                         @if (is_array($value))
                             {{ collect($value)->map(fn ($v) => is_scalar($v) ? $v : json_encode($v, JSON_UNESCAPED_UNICODE))->implode(', ') }}
-                        @elseif ($value instanceof DateTimeInterface)
-                            {{ $value->format('Y-m-d') }}
                         @elseif (is_bool($value))
                             {{ $value ? '✓' : '✗' }}
                         @else

@@ -7,6 +7,7 @@ use App\Enums\Visibility;
 use App\Models\Repository;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Cache;
 use Tests\Concerns\BuildsGitRepositories;
 use Tests\TestCase;
 
@@ -42,6 +43,17 @@ class BrowseTest extends TestCase
             ->assertSee('Startseite')                 // README rendered below the listing
             ->assertDontSee('skript.php')
             ->assertDontSee('.obsidian');
+    }
+
+    public function test_cached_document_with_date_property_renders_again(): void
+    {
+        // Production stores (database, file) serialize; the test array store does not.
+        config(['cache.stores.array.serialize' => true]);
+        Cache::forgetDriver('array');
+
+        $this->get('/r/notes/README.md')->assertOk()->assertSee('2026-11-30');
+        $this->get('/r/notes/README.md')->assertOk()->assertSee('2026-11-30');   // served from cache
+        $this->get('/r/notes')->assertOk()->assertSee('2026-11-30');
     }
 
     public function test_document_is_rendered_with_resolved_wikilinks(): void

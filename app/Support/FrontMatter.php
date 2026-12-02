@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use DateTimeInterface;
 use Symfony\Component\Yaml\Exception\ParseException;
 use Symfony\Component\Yaml\Yaml;
 
@@ -30,7 +31,27 @@ final class FrontMatter
         }
 
         // Invalid or scalar YAML: keep the raw text so it can still be shown.
-        return [is_array($data) ? $data : [], $body, $m[1]];
+        return [is_array($data) ? self::normalize($data) : [], $body, $m[1]];
+    }
+
+    /**
+     * Reduce parsed YAML to scalars and arrays.
+     *
+     * The data ends up in the render cache, which does not unserialize
+     * objects (cache.serializable_classes = false). Dates therefore become
+     * strings: "Y-m-d", or "Y-m-d H:i" when a time was given.
+     *
+     * @param  array<mixed>  $data
+     * @return array<mixed>
+     */
+    private static function normalize(array $data): array
+    {
+        return array_map(fn (mixed $value): mixed => match (true) {
+            is_array($value) => self::normalize($value),
+            $value instanceof DateTimeInterface => $value->format($value->format('H:i:s') === '00:00:00' ? 'Y-m-d' : 'Y-m-d H:i'),
+            is_object($value) => null,
+            default => $value,
+        }, $data);
     }
 
     /**
