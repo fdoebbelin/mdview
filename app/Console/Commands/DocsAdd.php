@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Enums\SourceType;
 use App\Enums\Visibility;
 use App\Models\Repository;
+use App\Sources\LocalGitSource;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
@@ -66,7 +67,9 @@ class DocsAdd extends Command
         $repository = Repository::create($data);
         $this->info("Added [{$repository->slug}] ({$type->value}: {$source}).");
 
-        if ($type === SourceType::Local) {
+        if ($type === SourceType::Local && LocalGitSource::isWorkingTree($source)) {
+            $this->line("Working directory: only committed changes are shown. Sync after committing with:  php artisan docs:sync {$repository->slug}");
+        } elseif ($type === SourceType::Local) {
             $this->line("Install the post-receive hook with:  php artisan docs:hook {$repository->slug} --install");
         }
 

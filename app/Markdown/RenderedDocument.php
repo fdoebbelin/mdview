@@ -23,6 +23,24 @@ final readonly class RenderedDocument
         public bool $usesMermaid,
     ) {}
 
+    /**
+     * Table of contents for navigation: like $toc, but without the leading
+     * level-1 heading when it is the only one, because that heading is the
+     * page title shown right above the text.
+     *
+     * @return list<array{level: int, text: string, id: string}>
+     */
+    public function outline(): array
+    {
+        $levelOne = array_filter($this->toc, fn (array $heading) => $heading['level'] === 1);
+
+        if (($this->toc[0]['level'] ?? null) === 1 && count($levelOne) === 1) {
+            return array_slice($this->toc, 1);
+        }
+
+        return $this->toc;
+    }
+
     public function toArray(): array
     {
         return get_object_vars($this);

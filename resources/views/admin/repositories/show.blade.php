@@ -26,7 +26,10 @@
     </dl>
 
     <h2>{{ __('Keeping it up to date') }}</h2>
-    @if ($repository->source_type === App\Enums\SourceType::Local)
+    @if ($isWorkingTree)
+        <p>{{ __('This is a working directory, not a bare repository, so a post-receive hook never runs here. Only committed changes are shown; sync after committing:') }}</p>
+        <pre><code>php artisan docs:sync {{ $repository->slug }}</code></pre>
+    @elseif ($repository->source_type === App\Enums\SourceType::Local)
         <p>{{ __('Install this post-receive hook in the bare repository (or run :command on the server):', ['command' => 'php artisan docs:hook '.$repository->slug.' --install']) }}</p>
         <pre><code>{{ $hookScript }}</code></pre>
     @endif

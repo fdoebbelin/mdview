@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Enums\SourceType;
 use App\Enums\SyncTrigger;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\RepositoryRequest;
 use App\Jobs\SyncRepositoryJob;
 use App\Models\Repository;
+use App\Sources\LocalGitSource;
 use App\Support\HookScript;
 use App\Sync\SnapshotStore;
 use Illuminate\Http\RedirectResponse;
@@ -47,6 +49,7 @@ class RepositoryController extends Controller
             'repository' => $repository,
             'runs' => $repository->syncRuns()->limit(25)->get(),
             'hookScript' => HookScript::for($repository),
+            'isWorkingTree' => $repository->source_type === SourceType::Local && LocalGitSource::isWorkingTree($repository->source),
             'webhookUrl' => route('webhook', $repository),
         ]);
     }

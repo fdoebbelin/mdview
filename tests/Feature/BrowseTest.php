@@ -67,6 +67,16 @@ class BrowseTest extends TestCase
             ->assertSee('callout callout-tip', false);
     }
 
+    public function test_table_of_contents_does_not_repeat_the_title(): void
+    {
+        // "# Podman Grundlagen" + a single "## Volumes": nothing left worth a TOC
+        $this->get('/r/notes/Kurse/Linux/Podman%20Grundlagen.md')
+            ->assertOk()
+            ->assertSee('id="volumes"', false)
+            ->assertDontSee('class="toc"', false)
+            ->assertDontSee('href="#podman-grundlagen"', false);
+    }
+
     public function test_raw_html_in_documents_is_escaped(): void
     {
         $this->get('/r/notes/Kurse/Linux/Podman%20Grundlagen.md')

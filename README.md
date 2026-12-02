@@ -47,7 +47,7 @@ php artisan docs:add "MeinProjekt" ~/Projekte/MeinProjekt --path=docs --public -
   ```bash
   php artisan docs:sync meinprojekt
   ```
-- Den Hinweis auf `docs:hook` kannst du hier ignorieren: Der `post-receive`-Hook greift nur bei Bare-Repos, in die gepusht wird.
+- Einen `post-receive`-Hook gibt es hier nicht (der greift nur bei Bare-Repos, in die gepusht wird). `docs:add` und die Verwaltungsseite erkennen das Arbeitsverzeichnis und nennen stattdessen den Sync-Befehl.
 
 ### Beispiel 2: Notiz-Repo als Bare-Repo mit Hook
 

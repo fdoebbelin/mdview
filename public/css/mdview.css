@@ -25,7 +25,7 @@
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--font); }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-code, pre, kbd { font-family: var(--mono); font-size: .9em; }
+code, pre, kbd { font-family: var(--mono); font-size: .9em; font-variant-ligatures: none; } /* "->" must stay "->" (#9) */
 h1 { font-size: 1.8rem; line-height: 1.25; margin: .2em 0 .6em; }
 
 /* Header */
@@ -96,7 +96,14 @@ button, .button {
 }
 button.secondary, .button.secondary { background: transparent; color: var(--accent); }
 button.danger { background: var(--danger); border-color: var(--danger); }
-button.link, .theme-toggle { background: none; border: 0; color: var(--accent); padding: 0; }
+button.link { background: none; border: 0; color: var(--accent); padding: 0; }
+.theme-toggle {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--line); border-radius: 50%;
+    background: none; color: var(--fg); cursor: pointer;
+}
+.theme-toggle:hover, .theme-toggle:focus-visible { border-color: var(--accent); color: var(--accent); }
+.theme-toggle svg { width: 1.1rem; height: 1.1rem; }
 .danger-zone { margin-top: 2rem; }
 .search-form { display: flex; gap: .5rem; flex-wrap: wrap; }
 .search-form input { flex: 1; min-width: 12rem; }
@@ -122,7 +129,7 @@ button.link, .theme-toggle { background: none; border: 0; color: var(--accent); 
 .markdown h3 { font-size: 1.2rem; }
 .markdown img { max-width: 100%; height: auto; }
 .markdown :not(pre) > code { background: var(--bg-soft); padding: .12em .35em; border-radius: 4px; }
-.markdown pre { background: var(--bg-soft); padding: .9rem 1rem; border-radius: var(--radius); overflow-x: auto; line-height: 1.45; }
+pre { background: var(--bg-soft); padding: .9rem 1rem; border-radius: var(--radius); overflow-x: auto; line-height: 1.45; }
 .markdown pre.mermaid { background: transparent; text-align: center; }
 .markdown blockquote { margin: 1rem 0; padding: .1rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
 .markdown table { border-collapse: collapse; display: block; overflow-x: auto; }

@@ -76,6 +76,7 @@
     "synced :time": "synchronisiert :time",
     "These credentials do not match our records.": "Diese Zugangsdaten sind ungültig.",
     "This folder is empty.": "Dieser Ordner ist leer.",
+    "This is a working directory, not a bare repository, so a post-receive hook never runs here. Only committed changes are shown; sync after committing:": "Das ist ein Arbeitsverzeichnis, kein Bare-Repository – ein post-receive-Hook läuft hier nie. Angezeigt wird nur der committete Stand; nach einem Commit synchronisieren:",
     "This repository has not been synced yet.": "Dieses Repository wurde noch nicht synchronisiert.",
     "Toggle dark mode": "Dunkelmodus umschalten",
     "Too many login attempts. Please try again in :seconds seconds.": "Zu viele Anmeldeversuche. Bitte in :seconds Sekunden erneut versuchen.",
