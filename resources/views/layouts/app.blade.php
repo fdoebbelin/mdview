@@ -16,11 +16,13 @@
     <a class="brand" href="{{ route('home') }}">{{ config('app.name') }}</a>
 
     <form class="search" action="{{ route('search') }}" method="get" role="search">
-        @isset($repository)
-            <input type="hidden" name="repository" value="{{ $repository->slug }}">
+        {{-- Scoped only where a controller passes $searchRepository explicitly; a generic
+             $repository may be a leaked @foreach variable (e.g. on the home page). --}}
+        @isset($searchRepository)
+            <input type="hidden" name="repository" value="{{ $searchRepository->slug }}">
         @endisset
         <input type="search" name="q" value="{{ request('q') }}"
-               placeholder="{{ isset($repository) ? __('Search in :name', ['name' => $repository->name]) : __('Search') }}"
+               placeholder="{{ isset($searchRepository) ? __('Search in :name', ['name' => $searchRepository->name]) : __('Search') }}"
                aria-label="{{ __('Search') }}">
     </form>
 

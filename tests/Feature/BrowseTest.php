@@ -105,6 +105,24 @@ class BrowseTest extends TestCase
             ->assertOk();
     }
 
+    public function test_header_search_is_scoped_only_inside_a_repository(): void
+    {
+        // The home page loops over repositories; the loop variable must not
+        // scope the header search to the last repository in the list.
+        Repository::factory()->create(['name' => 'Zweites Repo', 'slug' => 'zweites']);
+
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee('name="repository"', false)
+            ->assertDontSee(__('Search in :name', ['name' => 'Zweites Repo']))
+            ->assertDontSee(__('Search in :name', ['name' => 'Notizen']));
+
+        $this->get('/r/notes')
+            ->assertOk()
+            ->assertSee('name="repository" value="notes"', false)
+            ->assertSee(__('Search in :name', ['name' => 'Notizen']));
+    }
+
     public function test_search_finds_documents_by_content(): void
     {
         $this->get('/search?q=Zwiebelkuchen')
