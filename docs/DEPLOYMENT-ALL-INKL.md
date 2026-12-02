@@ -15,8 +15,8 @@
 
 ## 1. PHP-Version
 
-- Subdomain im KAS: PHP **8.3 oder neuer**.
-- SSH: `php -v`. Ist die Standard-CLI älter, den versionsspezifischen Binary suchen (`ls /usr/bin/php*`) und überall verwenden – auch im Hook (`php artisan docs:hook <slug> --install --php=/pfad/zu/php8x`).
+- Subdomain im KAS: PHP **8.4 oder neuer** (All-Inkl bietet bis 8.5).
+- SSH: `php -v`. Die CLI-Version muss ebenfalls ≥ 8.4 sein und sollte zur Web-Version passen. Ist die Standard-CLI älter, den versionsspezifischen Binary suchen (`ls /usr/bin/php*`) und überall verwenden – auch im Hook (`php artisan docs:hook <slug> --install --php=/pfad/zu/php8x`).
 - Benötigte Erweiterungen: `mbstring`, `zip`, `pdo_sqlite` (oder `pdo_mysql`), `openssl`, `fileinfo`.
 
 ## 2. Code auf den Server bringen

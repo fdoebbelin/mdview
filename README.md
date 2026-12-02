@@ -14,17 +14,51 @@
 - **GitHub Flavored Markdown:** Tabellen, Aufgabenlisten, Fußnoten, Autolinks
 - Ordneransicht mit README, Inhaltsverzeichnis, Suche, Dunkelmodus
 - Öffentliche und private Repositories, Login, Verwaltungsoberfläche mit Sync-Protokoll
-- Kein Node-Build, keine Queue-Worker, SQLite reicht: läuft auf Hosting mit PHP 8.3 und SSH
+- Kein Node-Build, keine Queue-Worker, SQLite reicht: läuft auf Hosting mit PHP 8.4 (oder 8.5) und SSH
 
 ## Schnellstart (lokal)
 
 ```bash
 git clone https://github.com/fdoebbelin/mdview.git && cd mdview
-composer setup
-php artisan docs:user du@example.org --admin
-php artisan docs:add "Meine Notizen" ~/pfad/zu/notizen --public --sync
+composer setup                                   # install, .env, Schlüssel, SQLite, Migrationen
+php artisan docs:user du@example.org --admin     # fragt nach dem Passwort
+```
+
+Danach eine Quelle eintragen (eines der beiden Beispiele) und starten:
+
+```bash
 composer dev      # → http://localhost:8000
 ```
+
+### Beispiel 1: `docs/`-Ordner eines Projekts
+
+Das Projekt liegt als normales Git-Arbeitsverzeichnis unter `~/Projekte/MeinProjekt`, die Doku im Unterordner `docs/`:
+
+```bash
+git -C ~/Projekte/MeinProjekt branch --show-current      # Branch prüfen, Standard ist main
+php artisan docs:add "MeinProjekt" ~/Projekte/MeinProjekt --path=docs --public --sync
+```
+
+→ http://localhost:8000/r/meinprojekt (der Slug wird aus dem Namen gebildet, sonst `--slug=`)
+
+- **Quelle ist die Repo-Wurzel**, nicht der `docs/`-Ordner. `--path=docs` beschränkt die Anzeige auf den Unterordner, der übrige Projektcode ist nicht erreichbar.
+- Heißt der Branch nicht `main`, `--branch=master` o. Ä. ergänzen.
+- **Angezeigt wird nur der committete Stand** des Branches, nicht der Arbeitsstand. Nach einem Commit aktualisieren:
+  ```bash
+  php artisan docs:sync meinprojekt
+  ```
+- Den Hinweis auf `docs:hook` kannst du hier ignorieren: Der `post-receive`-Hook greift nur bei Bare-Repos, in die gepusht wird.
+
+### Beispiel 2: Notiz-Repo als Bare-Repo mit Hook
+
+Für ein Obsidian-Vault, das per `git push` auf denselben Rechner/Server geht:
+
+```bash
+php artisan docs:add "Notizen" ~/git/notizen.git --public --sync
+php artisan docs:hook notizen --install          # jeder Push synchronisiert automatisch
+```
+
+Ohne `--public` ist ein Repository nur nach Login sichtbar.
 
 ## Befehle
 

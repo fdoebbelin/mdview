@@ -2,7 +2,7 @@
 
 Kurzform von ADRs. Neue Entscheidungen unten anhängen. Status: angenommen · ersetzt durch En · verworfen.
 
-## E1 – Laravel 13, PHP ≥ 8.3 (angenommen, 2026-11-30)
+## E1 – Laravel 13, PHP ≥ 8.3 (angenommen, 2026-11-30; Mindestversion durch E11 auf 8.4 angehoben)
 Laravel 13 ist aktuell und läuft mit PHP 8.3. Laravel 14 wird PHP 8.4 voraussetzen; der Wechsel erfolgt erst, wenn das Ziel-Hosting 8.4 für Web und CLI bietet.
 
 ## E2 – Kein Node-/Vite-Build (angenommen)
@@ -27,7 +27,10 @@ Sicherheit vor Darstellungstreue: Repos können fremde Inhalte enthalten. Obsidi
 Öffentlich / privat (alle angemeldeten Nutzer). Feingranulare Rechte folgen in M5.
 
 ## E9 – Render-Cache als Array (angenommen)
-Laravel 13 setzt `cache.serializable_classes = false`; Objekte kämen als `__PHP_Incomplete_Class` zurück. `RenderedDocument::toArray()/fromArray()`.
+Laravel 13 setzt `cache.serializable_classes = false`; Objekte kämen als `__PHP_Incomplete_Class` zurück. `RenderedDocument::toArray()/fromArray()`. Auch der Inhalt muss objektfrei sein: `FrontMatter` wandelt YAML-Datumswerte in Strings um.
 
 ## E10 – Englischer Code, deutsche Doku und Übersetzung (angenommen)
 Code und UI-Schlüssel englisch (öffentliches GitHub-Projekt), Standardsprache der Oberfläche Deutsch über `lang/de.json`; Projektdoku deutsch.
+
+## E11 – Mindestversion PHP 8.4, Abhängigkeiten für 8.4 aufgelöst (angenommen, 2026-12-02)
+All-Inkl bietet PHP bis 8.5, daher ist die Mindestversion 8.4 (`require.php = ^8.4`); CI testet 8.4 und 8.5. `composer.json` setzt `config.platform.php = 8.4.1`, damit `composer update` auch auf Rechnern mit neuerem PHP nur 8.4-taugliche Versionen in `composer.lock` schreibt (8.4.1, weil PHPUnit 13 das verlangt). Wer die Mindestversion ändert, passt `require.php`, die Plattform, die CI-Matrix, `release.yml` und diese Entscheidung gemeinsam an.

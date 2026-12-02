@@ -8,11 +8,11 @@
 
 ## Stack
 
-- PHP ≥ 8.3, Laravel 13, Blade, **kein Node-/Vite-Build** (siehe docs/DECISIONS.md, E2)
+- PHP ≥ 8.4 (getestet mit 8.4 und 8.5), Laravel 13, Blade, **kein Node-/Vite-Build** (siehe docs/DECISIONS.md, E2)
 - league/commonmark 2.x mit eigener Erweiterung (`app/Markdown/Extension`)
 - symfony/yaml für Frontmatter
 - SQLite (Standard) oder MySQL/MariaDB
-- Tests: PHPUnit 12 (`tests/Unit`, `tests/Feature`), Stil: Laravel Pint (`pint.json`)
+- Tests: PHPUnit 13 (`tests/Unit`, `tests/Feature`), Stil: Laravel Pint (`pint.json`)
 
 ## Befehle
 
