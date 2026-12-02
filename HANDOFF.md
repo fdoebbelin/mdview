@@ -30,7 +30,6 @@ Was existiert und funktioniert:
 - `GitHubArchiveSource` und `RemoteGitSource` sind **nicht gegen echte Server getestet**: kein Netz im Testlauf, kein Feature-Test für RemoteGit.
 - Die UI wurde nur als HTML geprüft, **nicht im Browser angesehen**.
 - Auf All-Inkl selbst lief noch nichts.
-- **PHP 8.4 / PHPUnit 13 wurde nicht lokal getestet:** In der Cloud-Sandbox gibt es nur PHP 8.3, PHP 8.4 ließ sich nicht installieren. Nachweis allein über die CI (8.4 und 8.5).
 
 ## Nächste Schritte (in dieser Reihenfolge)
 
@@ -68,4 +67,4 @@ Was existiert und funktioniert:
 | 2026-12-02 | Claude Code (Cloud) | Vollständiges `composer install` über Packagist, `composer.lock` committet; `php artisan test` ✅ 51/176, Pint ✅. Szenario „Repo mit `docs/`-Unterordner“ simuliert (`docs:add … --path=docs --sync`): Ordner/Dokument 200, nicht committete Datei 404, `../src/a.php` 404 |
 | 2026-12-02 | Claude Code (Cloud) | Fix: Frontmatter-Datumswerte (`date: 2026-11-30`) wurden als `DateTime` gecacht und kamen als `__PHP_Incomplete_Class` zurück → 500 ab dem zweiten Aufruf. `FrontMatter` wandelt Daten jetzt in Strings um, Render-Cache-Schlüssel auf `v2` gehoben (alte Einträge werden ignoriert). Regressionstests rot ohne Fix / grün mit Fix; 53 Tests, 185 Assertions ✅, Pint ✅ |
 | 2026-12-02 | Claude Code (Cloud) | README-Schnellstart mit zwei konkreten Beispielen: `docs/`-Ordner eines Projekts (`--path=docs`, nur committeter Stand, `docs:sync` nach Commits) und Bare-Repo mit Hook. Vom Nutzer mit seinem Projekt bestätigt. Danach: Dependabot hatte PHPUnit auf `^13.4.8` gehoben (verlangt PHP ≥ 8.4.1) ohne Lock-Update → zurück auf `^12.5.12`, `config.platform.php = 8.3.0`, Dependabot-Ignore, DECISIONS E11 |
-| 2026-12-02 | Claude Code (Cloud) | Mindestversion auf PHP 8.4 angehoben (All-Inkl bietet bis 8.5): `require.php ^8.4`, `config.platform.php 8.4.1`, PHPUnit 13, CI-Matrix 8.4/8.5, `release.yml` 8.4, Dependabot-Ignore entfernt, DECISIONS E11 neu gefasst. Lokal nicht testbar (nur PHP 8.3), Verifikation über CI ausstehend |
+| 2026-12-02 | Claude Code (Cloud) | Mindestversion auf PHP 8.4 angehoben (All-Inkl bietet bis 8.5): `require.php ^8.4`, `config.platform.php 8.4.1`, PHPUnit 13, CI-Matrix 8.4/8.5, `release.yml` 8.4, Dependabot-Ignore entfernt, DECISIONS E11 neu gefasst. In der Cloud-Sandbox nicht testbar (nur PHP 8.3); CI ✅ 8.4 und 8.5 (PHPUnit 13.4.8, 53/185), Nutzer lokal ✅ PHP 8.5: 53 Tests, 185 Assertions |
