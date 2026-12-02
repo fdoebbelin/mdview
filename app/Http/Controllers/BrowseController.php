@@ -23,7 +23,7 @@ class BrowseController extends Controller
         Gate::authorize('view', $repository);
 
         if (! $repository->isSynced()) {
-            return view('browse.not-synced', compact('repository'));
+            return view('browse.not-synced', ['repository' => $repository, 'searchRepository' => $repository]);
         }
 
         $path = SafePath::normalize((string) $path);
@@ -33,6 +33,7 @@ class BrowseController extends Controller
             LinkResolver::DIRECTORY => $this->directory($repository, $path),
             LinkResolver::DOCUMENT => view('browse.document', [
                 'repository' => $repository,
+                'searchRepository' => $repository,
                 'path' => $path,
                 'document' => $this->documents->render($repository, $path),
             ]),
@@ -51,6 +52,7 @@ class BrowseController extends Controller
 
         return view('browse.directory', [
             'repository' => $repository,
+            'searchRepository' => $repository,
             'path' => $path,
             'entries' => $entries,
             'readmePath' => $readme,

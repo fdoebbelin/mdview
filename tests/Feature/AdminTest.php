@@ -20,6 +20,19 @@ class AdminTest extends TestCase
         $this->actingAs(User::factory()->create())->get('/admin/repositories')->assertForbidden();
     }
 
+    public function test_admin_pages_do_not_scope_the_header_search(): void
+    {
+        $admin = User::factory()->admin()->create();
+        Repository::factory()->create(['slug' => 'eins']);
+
+        $this->actingAs($admin)->get('/admin/repositories')
+            ->assertOk()
+            ->assertDontSee('name="repository"', false);
+        $this->actingAs($admin)->get('/admin/repositories/create')
+            ->assertOk()
+            ->assertDontSee('<input type="hidden" name="repository"', false);
+    }
+
     public function test_admin_can_create_a_repository_which_starts_a_sync(): void
     {
         Bus::fake();
