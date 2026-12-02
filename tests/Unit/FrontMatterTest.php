@@ -16,6 +16,18 @@ class FrontMatterTest extends TestCase
         $this->assertSame("title: Hallo\ntags: [a, b]", $raw);
     }
 
+    public function test_dates_become_strings_so_the_data_survives_the_cache(): void
+    {
+        [$data] = FrontMatter::split("---\ndate: 2026-11-30\nupdated: 2026-12-01 14:30:00\nlog:\n  - when: 2026-01-02\n---\nText");
+
+        $this->assertSame([
+            'date' => '2026-11-30',
+            'updated' => '2026-12-01 14:30',
+            'log' => [['when' => '2026-01-02']],
+        ], $data);
+        $this->assertEquals($data, unserialize(serialize($data), ['allowed_classes' => false]));
+    }
+
     public function test_without_front_matter(): void
     {
         [$data, $body, $raw] = FrontMatter::split("# Nur Text\n---\nkein: yaml\n");

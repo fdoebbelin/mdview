@@ -1,6 +1,7 @@
 ---
 title: Notizen
 tags: [fixture]
+created: 2026-11-30
 ---
 # Startseite
 

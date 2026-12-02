@@ -42,7 +42,7 @@ class LocalSyncTest extends TestCase
 
         $readme = Document::firstWhere('path', 'README.md');
         $this->assertSame('Notizen', $readme->title);           // from front matter
-        $this->assertSame(['title' => 'Notizen', 'tags' => ['fixture']], $readme->front_matter);
+        $this->assertSame(['title' => 'Notizen', 'tags' => ['fixture'], 'created' => '2026-11-30'], $readme->front_matter);
 
         $snapshot = app(SnapshotStore::class)->path($this->repository);
         $this->assertFileDoesNotExist($snapshot.'/skript.php');   // not a document or asset
