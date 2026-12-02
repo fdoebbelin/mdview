@@ -27,7 +27,10 @@ Sicherheit vor Darstellungstreue: Repos können fremde Inhalte enthalten. Obsidi
 Öffentlich / privat (alle angemeldeten Nutzer). Feingranulare Rechte folgen in M5.
 
 ## E9 – Render-Cache als Array (angenommen)
-Laravel 13 setzt `cache.serializable_classes = false`; Objekte kämen als `__PHP_Incomplete_Class` zurück. `RenderedDocument::toArray()/fromArray()`.
+Laravel 13 setzt `cache.serializable_classes = false`; Objekte kämen als `__PHP_Incomplete_Class` zurück. `RenderedDocument::toArray()/fromArray()`. Auch der Inhalt muss objektfrei sein: `FrontMatter` wandelt YAML-Datumswerte in Strings um.
 
 ## E10 – Englischer Code, deutsche Doku und Übersetzung (angenommen)
 Code und UI-Schlüssel englisch (öffentliches GitHub-Projekt), Standardsprache der Oberfläche Deutsch über `lang/de.json`; Projektdoku deutsch.
+
+## E11 – Abhängigkeiten werden für PHP 8.3 aufgelöst (angenommen)
+Mindestversion ist PHP 8.3 (CI-Matrix, Zielhost). `composer.json` setzt `config.platform.php = 8.3.0`, damit `composer update` auch auf Rechnern mit neuerem PHP nur 8.3-taugliche Versionen in `composer.lock` schreibt. Folge: PHPUnit bleibt bei 12.x (PHPUnit 13 verlangt PHP ≥ 8.4.1); Dependabot ignoriert PHPUnit-Major-Updates. Wer die Mindestversion anhebt, ändert Plattform, `require.php`, CI-Matrix und diese Entscheidung gemeinsam.
