@@ -13,5 +13,13 @@ document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
 });
 
 // Open foldable callouts that contain the current #anchor
-const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-target?.closest('details')?.setAttribute('open', '');
+// (no hash -> null; a malformed escape such as #%E0 must not throw)
+{
+    let target = null;
+    if (location.hash.length > 1) {
+        let id = location.hash.slice(1);
+        try { id = decodeURIComponent(id); } catch (e) { /* keep the raw id */ }
+        target = document.getElementById(id);
+    }
+    target?.closest('details')?.setAttribute('open', '');
+}
