@@ -5,7 +5,7 @@
 ## Aktueller Stand
 
 **Meilenstein:** M0 (Gerüst) abgeschlossen → als Nächstes **M1 – MVP live auf All-Inkl**
-**Stand vom:** 2026-11-30 · **Branch:** `main` (noch kein GitHub-Repo angelegt)
+**Stand vom:** 2026-12-02 · **Branch:** `main`, GitHub: `fdoebbelin/mdview`
 
 Was existiert und funktioniert:
 
@@ -26,14 +26,14 @@ Was existiert und funktioniert:
 
 **Einschränkungen dieser Prüfung** – bitte im ersten Schritt nachholen:
 
-- Die Abhängigkeiten wurden ohne Packagist aus GitHub-Tags aufgelöst, und dabei fehlten `laravel/tinker`, `laravel/pail`, `laravel/pao`, `nunomaduro/collision` (Dev). Es gibt **noch keine `composer.lock`**.
+- ~~Abhängigkeiten ohne Packagist, keine `composer.lock`~~ → erledigt am 2026-12-02 (siehe Sitzungsprotokoll).
 - `GitHubArchiveSource` und `RemoteGitSource` sind **nicht gegen echte Server getestet**: kein Netz im Testlauf, kein Feature-Test für RemoteGit.
 - Die UI wurde nur als HTML geprüft, **nicht im Browser angesehen**.
 - Auf All-Inkl selbst lief noch nichts.
 
 ## Nächste Schritte (in dieser Reihenfolge)
 
-1. `composer install` (vollständig) → `php artisan test` → `composer.lock` committen.
+1. ~~`composer install` (vollständig) → `php artisan test` → `composer.lock` committen.~~ ✅ 2026-12-02
 2. GitHub-Repo anlegen, pushen, CI-Workflow `ci.yml` beobachten (PHP 8.3 und 8.4).
 3. Lokal `composer dev`, UI im Browser ansehen (hell/dunkel, Handy-Breite), Auffälligkeiten als Issues anlegen.
 4. Deployment nach `docs/DEPLOYMENT-ALL-INKL.md` auf All-Inkl durchspielen, die offenen Punkte dort beantworten.
@@ -55,6 +55,7 @@ Was existiert und funktioniert:
 - **`proc_open` in Web-PHP:** Falls All-Inkl es sperrt, läuft „Jetzt synchronisieren“ für lokale und Git-Quellen ins Leere. Hook und CLI sind nicht betroffen. Abhilfe: Sync nur per Hook, Cron oder GitHub-Quelle.
 - **Absolute URLs im Render-Cache:** Links werden mit `route()` absolut erzeugt. Wer `APP_URL` oder den Host ändert, muss `php artisan cache:clear` ausführen. Installation in einem Unterordner statt auf einer Subdomain ist ungetestet.
 - **Große Repos:** Der Index wird bei jedem Sync komplett neu aufgebaut. Für Notiz-Repos mit < 5.000 Dateien unkritisch; messen, bevor optimiert wird.
+- **Normales Arbeitsverzeichnis als Quelle** (z. B. Projekt mit `docs/`-Ordner): Quelle ist die Repo-Wurzel, dazu `--path=docs`. Angezeigt wird nur der committete Stand des Branches. `docs:add` empfiehlt trotzdem `docs:hook`, aber `post-receive` feuert dort nie, deshalb nach Commits `docs:sync <slug>`. Liegt `.git` als Datei vor (Worktree/Submodul), wird das Repo nicht erkannt.
 - In der Sandbox schlug die Push-Negotiation fehl (`expected 'acknowledgments'`). Das war ein Effekt der Testumgebung, der Push selbst lief.
 
 ## Sitzungsprotokoll
@@ -62,3 +63,4 @@ Was existiert und funktioniert:
 | Datum | Wer | Was |
 |---|---|---|
 | 2026-11-30 | Claude (claude.ai) | Gerüst M0 erstellt, Tests/Pint/E2E wie oben verifiziert, Doku (AGENTS, ROADMAP, ARCHITECTURE, DECISIONS, DEPLOYMENT) angelegt |
+| 2026-12-02 | Claude Code (Cloud) | Vollständiges `composer install` über Packagist, `composer.lock` committet; `php artisan test` ✅ 51/176, Pint ✅. Szenario „Repo mit `docs/`-Unterordner“ simuliert (`docs:add … --path=docs --sync`): Ordner/Dokument 200, nicht committete Datei 404, `../src/a.php` 404 |
