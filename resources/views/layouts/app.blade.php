@@ -27,7 +27,12 @@
     </form>
 
     <nav class="user-nav">
-        <button type="button" class="theme-toggle" data-theme-toggle title="{{ __('Toggle dark mode') }}">◐</button>
+        <button type="button" class="theme-toggle" data-theme-toggle title="{{ __('Toggle dark mode') }}" aria-label="{{ __('Toggle dark mode') }}">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>
+            </svg>
+        </button>
         @auth
             @can('manage', App\Models\Repository::class)
                 <a href="{{ route('admin.repositories.index') }}">{{ __('Admin') }}</a>

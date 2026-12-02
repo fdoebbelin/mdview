@@ -96,7 +96,14 @@ button, .button {
 }
 button.secondary, .button.secondary { background: transparent; color: var(--accent); }
 button.danger { background: var(--danger); border-color: var(--danger); }
-button.link, .theme-toggle { background: none; border: 0; color: var(--accent); padding: 0; }
+button.link { background: none; border: 0; color: var(--accent); padding: 0; }
+.theme-toggle {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 2rem; height: 2rem; padding: 0; border: 1px solid var(--line); border-radius: 50%;
+    background: none; color: var(--fg); cursor: pointer;
+}
+.theme-toggle:hover, .theme-toggle:focus-visible { border-color: var(--accent); color: var(--accent); }
+.theme-toggle svg { width: 1.1rem; height: 1.1rem; }
 .danger-zone { margin-top: 2rem; }
 .search-form { display: flex; gap: .5rem; flex-wrap: wrap; }
 .search-form input { flex: 1; min-width: 12rem; }
