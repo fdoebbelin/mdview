@@ -129,7 +129,7 @@ button.link { background: none; border: 0; color: var(--accent); padding: 0; }
 .markdown h3 { font-size: 1.2rem; }
 .markdown img { max-width: 100%; height: auto; }
 .markdown :not(pre) > code { background: var(--bg-soft); padding: .12em .35em; border-radius: 4px; }
-.markdown pre { background: var(--bg-soft); padding: .9rem 1rem; border-radius: var(--radius); overflow-x: auto; line-height: 1.45; }
+pre { background: var(--bg-soft); padding: .9rem 1rem; border-radius: var(--radius); overflow-x: auto; line-height: 1.45; }
 .markdown pre.mermaid { background: transparent; text-align: center; }
 .markdown blockquote { margin: 1rem 0; padding: .1rem 1rem; border-left: 4px solid var(--line); color: var(--muted); }
 .markdown table { border-collapse: collapse; display: block; overflow-x: auto; }

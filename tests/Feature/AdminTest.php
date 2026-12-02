@@ -8,11 +8,12 @@ use App\Models\Repository;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Bus;
+use Tests\Concerns\BuildsGitRepositories;
 use Tests\TestCase;
 
 class AdminTest extends TestCase
 {
-    use RefreshDatabase;
+    use BuildsGitRepositories, RefreshDatabase;
 
     public function test_guests_are_sent_to_login_and_normal_users_are_forbidden(): void
     {
@@ -96,6 +97,30 @@ class AdminTest extends TestCase
 
         $this->post('/login', ['email' => 'fritz@example.org', 'password' => 'a-long-password'])->assertRedirect('/');
         $this->assertAuthenticatedAs($user);
+    }
+
+    public function test_sync_hint_depends_on_bare_repository_or_working_directory(): void
+    {
+        $admin = User::factory()->admin()->create();
+        $bare = $this->setUpGitRepository();
+
+        $this->artisan('docs:add', ['name' => 'Bare', 'source' => $bare])
+            ->expectsOutputToContain('docs:hook bare --install')
+            ->assertSuccessful();
+        $this->artisan('docs:add', ['name' => 'Work', 'source' => $this->workDir()])
+            ->expectsOutputToContain('docs:sync work')
+            ->doesntExpectOutputToContain('docs:hook')
+            ->assertSuccessful();
+
+        $this->actingAs($admin)->get('/admin/repositories/bare')
+            ->assertOk()
+            ->assertSee('#!/bin/sh', false)
+            ->assertSee('docs:hook bare --install');
+        $this->actingAs($admin)->get('/admin/repositories/work')
+            ->assertOk()
+            ->assertSee('php artisan docs:sync work')
+            ->assertDontSee('#!/bin/sh', false)
+            ->assertDontSee('docs:hook work');
     }
 
     public function test_docs_add_detects_the_source_type(): void

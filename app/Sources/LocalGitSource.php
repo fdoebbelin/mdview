@@ -37,11 +37,20 @@ class LocalGitSource implements Source
         return new FetchResult($archive, $commit);
     }
 
+    /**
+     * Whether the source is a normal clone (working directory) rather than a
+     * bare repository. A post-receive hook never fires in a working directory.
+     */
+    public static function isWorkingTree(string $source): bool
+    {
+        return is_dir(rtrim($source, '/').'/.git');
+    }
+
     private function gitDir(Repository $repository): string
     {
         $path = rtrim($repository->source, '/');
 
-        if (is_dir($path.'/.git')) {
+        if (self::isWorkingTree($path)) {
             return $path.'/.git';           // normal clone
         }
         if (is_file($path.'/HEAD') && is_dir($path.'/objects')) {
