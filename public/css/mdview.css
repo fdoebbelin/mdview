@@ -25,7 +25,7 @@
 body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 var(--font); }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-code, pre, kbd { font-family: var(--mono); font-size: .9em; }
+code, pre, kbd { font-family: var(--mono); font-size: .9em; font-variant-ligatures: none; } /* "->" must stay "->" (#9) */
 h1 { font-size: 1.8rem; line-height: 1.25; margin: .2em 0 .6em; }
 
 /* Header */
