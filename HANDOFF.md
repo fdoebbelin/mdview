@@ -1,0 +1,64 @@
+# HANDOFF – Übergabe zwischen Sitzungen
+
+> Für Menschen und Agenten. **Zu Beginn lesen, am Ende aktualisieren.** Regeln: AGENTS.md · Plan: docs/ROADMAP.md
+
+## Aktueller Stand
+
+**Meilenstein:** M0 (Gerüst) abgeschlossen → als Nächstes **M1 – MVP live auf All-Inkl**
+**Stand vom:** 2026-11-30 · **Branch:** `main` (noch kein GitHub-Repo angelegt)
+
+Was existiert und funktioniert:
+
+- Laravel-13-Anwendung ohne Node-Build, deutsche Oberfläche über `lang/de.json`
+- Quellen: lokales Bare-Repo, Git-URL, GitHub-API
+- Sync-Pipeline mit Snapshots, Filter, Index, Protokoll, Lock; Hook-Installer `docs:hook`
+- Markdown-Rendering mit Obsidian-Syntax (Wikilinks, Embeds, Callouts, TOC, Mermaid, Frontmatter)
+- Ordner-/Dokumentansicht, Assets, Suche (LIKE), Login, Admin-CRUD mit Sync-Protokoll, Webhook (GitHub/Gitea/Forgejo/Token), URL-Cron
+
+## Wie verifiziert wurde (2026-11-30)
+
+| Prüfung | Ergebnis |
+|---|---|
+| `vendor/bin/phpunit` gegen **Laravel 13.44.1 / PHP 8.3.6 / PHPUnit 12.5** | ✅ 51 Tests, 176 Assertions |
+| Laravel Pint (`pint.json`, Preset laravel) | ✅ bestanden |
+| End-to-End: Bare-Repo → `docs:hook --install` → `git push` → Hook synchronisiert → Seiten per `artisan serve` abgerufen | ✅ Status 200 für Übersicht/Ordner/Dokument/Suche/PNG, 404 für `../../.env`, 302 → Login für `/admin` |
+| ArchiveExtractor mit manipuliertem Zip (Zip-Slip, `.git`, `.php`, Übergröße) | ✅ nichts außerhalb des Ziels, nur erlaubte Typen |
+
+**Einschränkungen dieser Prüfung** – bitte im ersten Schritt nachholen:
+
+- Die Abhängigkeiten wurden ohne Packagist aus GitHub-Tags aufgelöst, und dabei fehlten `laravel/tinker`, `laravel/pail`, `laravel/pao`, `nunomaduro/collision` (Dev). Es gibt **noch keine `composer.lock`**.
+- `GitHubArchiveSource` und `RemoteGitSource` sind **nicht gegen echte Server getestet**: kein Netz im Testlauf, kein Feature-Test für RemoteGit.
+- Die UI wurde nur als HTML geprüft, **nicht im Browser angesehen**.
+- Auf All-Inkl selbst lief noch nichts.
+
+## Nächste Schritte (in dieser Reihenfolge)
+
+1. `composer install` (vollständig) → `php artisan test` → `composer.lock` committen.
+2. GitHub-Repo anlegen, pushen, CI-Workflow `ci.yml` beobachten (PHP 8.3 und 8.4).
+3. Lokal `composer dev`, UI im Browser ansehen (hell/dunkel, Handy-Breite), Auffälligkeiten als Issues anlegen.
+4. Deployment nach `docs/DEPLOYMENT-ALL-INKL.md` auf All-Inkl durchspielen, die offenen Punkte dort beantworten.
+5. Feature-Test für `RemoteGitSource` mit `file://`-Remote ergänzen (ROADMAP M2).
+6. Eigene Fehlerseiten (ROADMAP M1).
+
+## Offene Entscheidungen
+
+| Frage | Vorschlag | Entscheidung |
+|---|---|---|
+| Projektname | `mdview` (Arbeitstitel) | ☐ |
+| Lizenz | MIT (wie Laravel-Skelett) – Rechteinhaber in `LICENSE` prüfen | ☐ |
+| Repo öffentlich ab Tag 1? | ja, Secrets liegen nur in `.env` | ☐ |
+| Mermaid über CDN oder lokal | vorerst CDN, in M3 lokal | ☐ |
+| Datenbank auf All-Inkl | SQLite (eine Datei, Backup = Kopie) | ☐ |
+
+## Bekannte Risiken / Stolpersteine
+
+- **`proc_open` in Web-PHP:** Falls All-Inkl es sperrt, läuft „Jetzt synchronisieren“ für lokale und Git-Quellen ins Leere. Hook und CLI sind nicht betroffen. Abhilfe: Sync nur per Hook, Cron oder GitHub-Quelle.
+- **Absolute URLs im Render-Cache:** Links werden mit `route()` absolut erzeugt. Wer `APP_URL` oder den Host ändert, muss `php artisan cache:clear` ausführen. Installation in einem Unterordner statt auf einer Subdomain ist ungetestet.
+- **Große Repos:** Der Index wird bei jedem Sync komplett neu aufgebaut. Für Notiz-Repos mit < 5.000 Dateien unkritisch; messen, bevor optimiert wird.
+- In der Sandbox schlug die Push-Negotiation fehl (`expected 'acknowledgments'`). Das war ein Effekt der Testumgebung, der Push selbst lief.
+
+## Sitzungsprotokoll
+
+| Datum | Wer | Was |
+|---|---|---|
+| 2026-11-30 | Claude (claude.ai) | Gerüst M0 erstellt, Tests/Pint/E2E wie oben verifiziert, Doku (AGENTS, ROADMAP, ARCHITECTURE, DECISIONS, DEPLOYMENT) angelegt |

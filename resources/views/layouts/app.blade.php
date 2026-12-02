@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{ isset($title) && $title ? $title.' · ' : '' }}{{ config('app.name') }}</title>
+    <link rel="stylesheet" href="{{ asset('css/mdview.css') }}?v={{ filemtime(public_path('css/mdview.css')) }}">
+    <script>
+        try { const t = localStorage.getItem('mdview-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    </script>
+    @stack('head')
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="{{ route('home') }}">{{ config('app.name') }}</a>
+
+    <form class="search" action="{{ route('search') }}" method="get" role="search">
+        @isset($repository)
+            <input type="hidden" name="repository" value="{{ $repository->slug }}">
+        @endisset
+        <input type="search" name="q" value="{{ request('q') }}"
+               placeholder="{{ isset($repository) ? __('Search in :name', ['name' => $repository->name]) : __('Search') }}"
+               aria-label="{{ __('Search') }}">
+    </form>
+
+    <nav class="user-nav">
+        <button type="button" class="theme-toggle" data-theme-toggle title="{{ __('Toggle dark mode') }}">◐</button>
+        @auth
+            @can('manage', App\Models\Repository::class)
+                <a href="{{ route('admin.repositories.index') }}">{{ __('Admin') }}</a>
+            @endcan
+            <form action="{{ route('logout') }}" method="post">
+                @csrf
+                <button type="submit" class="link">{{ __('Log out') }}</button>
+            </form>
+        @else
+            <a href="{{ route('login') }}">{{ __('Log in') }}</a>
+        @endauth
+    </nav>
+</header>
+
+<main class="@yield('main-class', 'page')">
+    @if (session('status'))
+        <div class="flash" role="status">{{ session('status') }}</div>
+    @endif
+
+    @yield('content')
+</main>
+
+<script src="{{ asset('js/mdview.js') }}?v={{ filemtime(public_path('js/mdview.js')) }}" defer></script>
+@stack('scripts')
+</body>
+</html>
